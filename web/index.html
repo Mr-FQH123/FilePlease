@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': the browser itself stops this page from sending files anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>FilePlease</title>
+<meta name="description" content="Combine, convert, shrink and rename images and PDFs in your browser. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='29 28 51 51'%3E%3Cpath fill='%23ffd35c' fill-rule='evenodd' d='M39,28h33a3,3 0,0 1,3 3v45a3,3 0,0 1,-3 3H39a6,6 0,0 1,-6 -6V34a6,6 0,0 1,6 -6z'/%3E%3Cpath fill='%23fffaf0' fill-rule='evenodd' d='M39,67.5h36v7H39a3.5,3.5 0,0 1,0 -7z'/%3E%3Cpath fill='%23d79f1f' fill-rule='evenodd' d='M39,28h1.8v39.5H39z'/%3E%3Cpath fill='%23174c3c' fill-rule='evenodd' d='M45.3,37.5h10.2v4.4h-5.6v3.8h4.8v4.3h-4.8v8h-4.6z'/%3E%3Cpath fill='%23174c3c' fill-rule='evenodd' d='M58.3,37.5h5.8a6.4,6.4 0,0 1,0 12.8h-1.2v7.7h-4.6zM62.9,41.7v4.4h1.1a2.2,2.2 0,0 0,0 -4.4z'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>FilePlease</h1>
+    <select id="lang" data-i18n-label="language">
+      <option value="en" lang="en">English</option>
+      <option value="id" lang="id">Bahasa Indonesia</option>
+    </select>
+    <p data-i18n="tagline"></p>
+  </header>
+
+  <form id="form">
+    <fieldset id="inputs">
+      <label id="drop" for="pick">
+        <input id="pick" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf">
+        <strong data-i18n="chooseFiles"></strong>
+        <span data-i18n="dropHint"></span>
+      </label>
+      <p id="rejected" role="alert"></p>
+      <ol id="files" data-i18n-label="fileList"></ol>
+
+      <fieldset class="choices">
+        <legend data-i18n="convertTo"></legend>
+        <label><input type="radio" name="format" value="pdf" checked><span>PDF</span></label>
+        <label><input type="radio" name="format" value="jpg"><span>JPG</span></label>
+        <label><input type="radio" name="format" value="png"><span>PNG</span></label>
+        <label><input type="radio" name="format" value="keep"><span data-i18n="keep"></span></label>
+      </fieldset>
+      <label id="combine-row"><input type="checkbox" name="combine" checked> <span data-i18n="combine"></span></label>
+
+      <div class="pair">
+        <div>
+          <label for="size" data-i18n="fileSize"></label>
+          <select id="size" name="size">
+            <option value="original" data-i18n="original"></option>
+            <option value="smaller" data-i18n="smaller"></option>
+            <option value="200000"></option>
+            <option value="500000"></option>
+            <option value="1000000"></option>
+            <option value="2000000"></option>
+            <option value="custom" data-i18n="custom"></option>
+          </select>
+          <div id="custom" hidden>
+            <input name="customSize" inputmode="decimal" autocomplete="off" data-i18n-label="limit">
+            <select name="unit" data-i18n-label="unit"><option>MB</option><option>KB</option></select>
+          </div>
+        </div>
+        <div>
+          <label for="name" data-i18n="newName"></label>
+          <input id="name" name="name" autocomplete="off" data-i18n-placeholder="optional">
+        </div>
+      </div>
+    </fieldset>
+
+    <div id="notice" aria-live="polite"></div>
+    <button id="start" class="main" data-i18n="start" disabled></button>
+  </form>
+
+  <p id="status" role="status"></p>
+  <section id="results" hidden>
+    <h2 tabindex="-1" data-i18n="done"></h2>
+    <ul></ul>
+    <button id="download-all" class="main" type="button" data-i18n="downloadAll"></button>
+  </section>
+</main>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="i18n.js"></script>
+<script src="options.js"></script>
+<script src="process.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
